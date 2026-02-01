@@ -8,60 +8,26 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="logo.png">
-    <title>Ojo de Lince - Juan Álvarez</title>
+    <title>Ojo de Lince - Juan Álvarez Molina</title>
     <style>
         body, html { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; overflow: hidden; font-family: -apple-system, sans-serif; }
-        
         #video-container { width: 100%; height: 100vh; display: flex; background: #000; }
         video { width: 100%; height: 100%; object-fit: cover; transition: filter 0.2s; }
-
-        /* FILTROS CORREGIDOS PARA EVITAR IMAGEN FATAL */
-        .mode-papel { 
-            filter: grayscale(100%) contrast(140%) brightness(110%); 
-        }
-        .mode-noche { 
-            filter: invert(100%) contrast(130%) brightness(100%) sepia(20%); 
-        }
-
-        .header { 
-            position: absolute; top: 0; width: 100%; 
-            background: rgba(0,0,0,0.85); color: white; 
-            display: flex; align-items: center; justify-content: center;
-            padding: 12px 0; z-index: 10; border-bottom: 1px solid #333;
-            font-size: 13px;
-        }
+        .mode-papel { filter: grayscale(100%) contrast(140%) brightness(110%); }
+        .mode-noche { filter: invert(100%) contrast(130%) brightness(100%) sepia(20%); }
+        .header { position: absolute; top: 0; width: 100%; background: rgba(0,0,0,0.85); color: white; display: flex; align-items: center; justify-content: center; padding: 12px 0; z-index: 10; border-bottom: 1px solid #333; font-size: 13px; }
         .header img { height: 32px; margin-right: 12px; border-radius: 6px; }
         .header b { color: #ffeb3b; }
-
         .controls { position: absolute; bottom: 45px; width: 100%; display: flex; justify-content: center; gap: 12px; z-index: 10; }
-        button {
-            border: none; border-radius: 50px; padding: 18px 22px; font-weight: bold; font-size: 14px;
-            cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.6); text-transform: uppercase; min-width: 95px;
-        }
+        button { border: none; border-radius: 50px; padding: 18px 22px; font-weight: bold; font-size: 14px; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.6); text-transform: uppercase; min-width: 95px; }
         .btn-normal { background: #fff; color: #000; }
         .btn-papel { background: #444; color: #fff; border: 2px solid #fff; }
         .btn-noche { background: #ffeb3b; color: #000; border: 2px solid #000; }
-
-        #welcome-modal {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
-            background: rgba(0,0,0,0.95); z-index: 100;
-            display: none; flex-direction: column; justify-content: center; align-items: center;
-            padding: 25px; box-sizing: border-box; color: white;
-        }
-        .welcome-card {
-            background: #1a1a1a; padding: 30px; border-radius: 25px;
-            border: 1px solid #333; text-align: center; max-width: 400px;
-        }
+        #welcome-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 100; display: none; flex-direction: column; justify-content: center; align-items: center; padding: 25px; box-sizing: border-box; color: white; }
+        .welcome-card { background: #1a1a1a; padding: 30px; border-radius: 25px; border: 1px solid #333; text-align: center; max-width: 400px; }
         .welcome-card h2 { color: #ffeb3b; margin: 15px 0 10px; font-size: 24px; }
-        .welcome-card p { line-height: 1.5; font-size: 17px; color: #ddd; }
-        .install-tip {
-            background: #333; padding: 15px; border-radius: 12px;
-            margin: 20px 0; border-left: 4px solid #ffeb3b; font-size: 14px; text-align: left;
-        }
-        .btn-start { 
-            background: #ffeb3b; padding: 20px; width: 100%; border-radius: 50px; 
-            font-size: 18px; color: #000; font-weight: bold; cursor: pointer; border: none;
-        }
+        .btn-install { background: #4caf50; padding: 20px; width: 100%; border-radius: 50px; font-size: 18px; color: #fff; font-weight: bold; cursor: pointer; border: none; margin-bottom: 10px; display: none; }
+        .btn-start { background: #ffeb3b; padding: 20px; width: 100%; border-radius: 50px; font-size: 18px; color: #000; font-weight: bold; cursor: pointer; border: none; }
     </style>
 </head>
 <body>
@@ -69,18 +35,18 @@
     <div id="welcome-modal">
         <div class="welcome-card">
             <img src="logo.png" style="width: 80px; height: 80px; border-radius: 15px;">
-            <h2>¡Hola! Soy Juan.</h2>
-            <p>He creado <b>Ojo de Lince</b> para ayudarte a leer mejor cualquier papel o menú.</p>
-            <div class="install-tip">
-                <b>💡 TRUCO:</b> Para abrirla siempre rápido, pulsa en el menú del navegador y selecciona <b>"Añadir a pantalla de inicio"</b>.
-            </div>
+            <h2 id="welcome-title">¡Hola! Soy Juan.</h2>
+            <p id="welcome-text">He creado <b>Ojo de Lince</b> para ayudarte a leer mejor.</p>
+            
+            <button id="install-button" class="btn-install">INSTALAR EN MI MÓVIL</button>
+            
             <button class="btn-start" onclick="closeWelcome()">EMPEZAR A USAR</button>
         </div>
     </div>
 
     <div class="header">
         <img src="logo.png" alt="Logo">
-        <span><b>OJO DE LINCE</b> | Juan Álvarez Molina: 609 77 74 78</span>
+        <span><b>OJO DE LINCE</b> | Juan Álvarez Molina: Tel. 609 77 74 78</span>
     </div>
 
     <div id="video-container">
@@ -95,14 +61,41 @@
 
     <script>
         const video = document.getElementById('camera');
+        let deferredPrompt;
 
+        // Detección de instalación y bienvenida
         window.onload = () => {
-            if (!localStorage.getItem('ojoLinceVisitado')) {
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+            
+            if (isStandalone) {
+                // Si ya está instalada, avisamos discretamente o cambiamos el texto
+                document.getElementById('welcome-title').innerText = "¡Hola de nuevo!";
+                document.getElementById('welcome-text').innerHTML = "Ya tienes <b>Ojo de Lince</b> instalada en tu móvil. ¡Listo para usar!";
+                document.getElementById('welcome-modal').style.display = 'flex';
+            } else if (!localStorage.getItem('ojoLinceVisitado')) {
                 document.getElementById('welcome-modal').style.display = 'flex';
             } else {
                 initCamera();
             }
         };
+
+        // Capturar el evento de instalación (Solo Android/Chrome)
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            const installBtn = document.getElementById('install-button');
+            installBtn.style.display = 'block';
+
+            installBtn.addEventListener('click', async () => {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    console.log('Usuario instaló la app');
+                }
+                deferredPrompt = null;
+                installBtn.style.display = 'none';
+            });
+        });
 
         function closeWelcome() {
             localStorage.setItem('ojoLinceVisitado', 'true');
@@ -113,15 +106,11 @@
         async function initCamera() {
             try {
                 const stream = await navigator.mediaDevices.getUserMedia({ 
-                    video: { 
-                        facingMode: "environment",
-                        width: { ideal: 1280 },
-                        height: { ideal: 720 }
-                    } 
+                    video: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } } 
                 });
                 video.srcObject = stream;
             } catch (err) {
-                alert("Permite el acceso a la cámara para usar la lupa.");
+                alert("Permite el acceso a la cámara.");
             }
         }
 
