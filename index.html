@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#000000">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="logo.png">
+    <title>Ojo de Lince - Juan Álvarez</title>
+    <style>
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; overflow: hidden; font-family: -apple-system, sans-serif; }
+        
+        /* Cámara y Filtros */
+        #video-container { width: 100%; height: 100vh; display: flex; background: #000; }
+        video { width: 100%; height: 100%; object-fit: cover; transition: filter 0.3s; }
+        .mode-papel { filter: contrast(300%) grayscale(100%) brightness(120%); }
+        .mode-noche { filter: contrast(200%) invert(100%) sepia(50%) hue-rotate(10deg) saturate(400%); }
+
+        /* Encabezado con Logo */
+        .header { 
+            position: absolute; top: 0; width: 100%; 
+            background: rgba(0,0,0,0.85); color: white; 
+            display: flex; align-items: center; justify-content: center;
+            padding: 12px 0; z-index: 10; border-bottom: 1px solid #333;
+            font-size: 13px;
+        }
+        .header img { height: 32px; margin-right: 12px; border-radius: 6px; }
+        .header b { color: #ffeb3b; }
+
+        /* Botonera Inferior */
+        .controls { position: absolute; bottom: 45px; width: 100%; display: flex; justify-content: center; gap: 12px; z-index: 10; }
+        button {
+            border: none; border-radius: 50px; padding: 18px 22px; font-weight: bold; font-size: 14px;
+            cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.6); text-transform: uppercase; min-width: 95px;
+        }
+        .btn-normal { background: #fff; color: #000; }
+        .btn-papel { background: #444; color: #fff; border: 2px solid #fff; }
+        .btn-noche { background: #ffeb3b; color: #000; border: 2px solid #000; }
+
+        /* Modal de Bienvenida */
+        #welcome-modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(0,0,0,0.95); z-index: 100;
+            display: none; flex-direction: column; justify-content: center; align-items: center;
+            padding: 25px; box-sizing: border-box; color: white;
+        }
+        .welcome-card {
+            background: #1a1a1a; padding: 30px; border-radius: 25px;
+            border: 1px solid #333; text-align: center; max-width: 400px;
+        }
+        .welcome-card h2 { color: #ffeb3b; margin: 15px 0 10px; font-size: 24px; }
+        .welcome-card p { line-height: 1.5; font-size: 17px; color: #ddd; }
+        .install-tip {
+            background: #333; padding: 15px; border-radius: 12px;
+            margin: 20px 0; border-left: 4px solid #ffeb3b;
+            font-size: 14px; text-align: left;
+        }
+        .btn-start { 
+            background: #ffeb3b; padding: 20px; width: 100%;
+            border-radius: 50px; font-size: 18px; color: #000; 
+            font-weight: bold; cursor: pointer; border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="welcome-modal">
+        <div class="welcome-card">
+            <img src="logo.png" style="width: 80px; height: 80px; border-radius: 15px;">
+            <h2>¡Hola! Soy Juan.</h2>
+            <p>He creado <b>Ojo de Lince</b> para ayudarte a leer mejor cualquier papel o menú.</p>
+            <div class="install-tip">
+                <b>💡 TRUCO:</b> Para abrirla siempre rápido, pulsa en el menú del navegador y selecciona <b>"Añadir a pantalla de inicio"</b>.
+            </div>
+            <button class="btn-start" onclick="closeWelcome()">EMPEZAR A USAR</button>
+        </div>
+    </div>
+
+    <div class="header">
+        <img src="logo.png" alt="Logo">
+        <span><b>OJO DE LINCE</b> | Juan Álvarez Molina: 609 777 478</span>
+    </div>
+
+    <div id="video-container">
+        <video id="camera" autoplay playsinline></video>
+    </div>
+
+    <div class="controls">
+        <button class="btn-normal" onclick="setMode('normal')">Normal</button>
+        <button class="btn-papel" onclick="setMode('papel')">Papel</button>
+        <button class="btn-noche" onclick="setMode('noche')">Noche</button>
+    </div>
+
+    <script>
+        const video = document.getElementById('camera');
+
+        window.onload = () => {
+            if (!localStorage.getItem('ojoLinceVisitado')) {
+                document.getElementById('welcome-modal').style.display = 'flex';
+            } else {
+                initCamera();
+            }
+        };
+
+        function closeWelcome() {
+            localStorage.setItem('ojoLinceVisitado', 'true');
+            document.getElementById('welcome-modal').style.display = 'none';
+            initCamera();
+        }
+
+        async function initCamera() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { facingMode: "environment" } 
+                });
+                video.srcObject = stream;
+            } catch (err) {
+                alert("Por favor, permite el acceso a la cámara para poder ampliar los textos.");
+            }
+        }
+
+        function setMode(mode) {
+            video.className = '';
+            if (mode === 'papel') video.classList.add('mode-papel');
+            if (mode === 'noche') video.classList.add('mode-noche');
+        }
+
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+</body>
+</html>
