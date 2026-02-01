@@ -1,4 +1,4 @@
-const cacheName = 'ojo-lince-v1';
+const cacheName = 'ojo-lince-v2';
 const assets = ['./', './index.html', './manifest.json', './logo.png'];
 
 self.addEventListener('install', e => {
