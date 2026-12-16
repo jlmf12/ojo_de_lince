@@ -7,7 +7,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="manifest" href="manifest.json">
-    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
     <title>Ojo de Lince - Juan Álvarez Molina</title>
     <style>
         body, html { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; overflow: hidden; font-family: -apple-system, sans-serif; }
@@ -16,7 +16,7 @@
         .mode-papel { filter: grayscale(100%) contrast(140%) brightness(110%); }
         .mode-noche { filter: invert(100%) contrast(130%) brightness(100%) sepia(20%); }
         .header { position: absolute; top: 0; width: 100%; background: rgba(0,0,0,0.85); color: white; display: flex; align-items: center; justify-content: center; padding: 12px 0; z-index: 10; border-bottom: 1px solid #333; font-size: 13px; }
-        .header img { height: 32px; margin-right: 12px; border-radius: 6px; }
+        .header img { height: 34px; width: auto; object-fit: contain; margin-right: 12px; }
         .header b { color: #ffeb3b; }
         .controls { position: absolute; bottom: 45px; width: 100%; display: flex; justify-content: center; gap: 12px; z-index: 10; }
         button { border: none; border-radius: 50px; padding: 18px 22px; font-weight: bold; font-size: 14px; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.6); text-transform: uppercase; min-width: 95px; }
@@ -34,9 +34,9 @@
 
     <div id="welcome-modal">
         <div class="welcome-card">
-            <img src="logo.png" style="width: 80px; height: 80px; border-radius: 15px;">
-            <h2 id="welcome-title">¡Hola! Soy Juan.</h2>
-            <p id="welcome-text">He creado <b>Ojo de Lince</b> para ayudarte a leer mejor.</p>
+            <img src="logo.png" alt="J&J CODE STUDIO" style="width: min(230px, 72vw); height: auto;">
+            <h2 id="welcome-title">¡Hola! Somos J&J Code STUDIO.</h2>
+            <p id="welcome-text">Hemos creado <b>Ojo de Lince</b> para ayudarte a leer mejor.</p>
             
             <button id="install-button" class="btn-install">INSTALAR EN MI MÓVIL</button>
             

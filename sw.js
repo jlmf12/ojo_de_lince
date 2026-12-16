@@ -1,5 +1,5 @@
-const cacheName = 'ojo-lince-v3'; // Cambiamos a v3 para forzar actualización
-const assets = ['./', './index.html', './manifest.json', './logo.png'];
+const cacheName = 'ojo-lince-v4'; // Cambiamos a v3 para forzar actualización
+const assets = ['./', './index.html', './manifest.json', './logo.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(cacheName).then(cache => cache.addAll(assets)));
